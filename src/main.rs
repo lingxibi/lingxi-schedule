@@ -1,21 +1,27 @@
 use std::io;
 use std::fs;
+use std::path;
 
-mod gusee_cil;
+mod games;
 mod api;
-mod time;
+mod check;
 mod json;
 mod tui;
+mod ui;
 
-use crate::time::time;
-/*use crate::api::valorant_api;
+
+
+use crate::check::time;
+/* if use async api
+use crate::api::valorant_api;
 use crate::api::lol_api;
 use crate::api::dota2_api;
 use crate::api::csgo_api;*/
 use crate::api::api;
-use crate::gusee_cil::gusee_cil;
+use crate::games::gusee_cil;
 use crate::json::print_matches;
 use crate::tui::tui;
+use crate::ui::main_ui;
 
 #[tokio::main]
 async fn main(){
@@ -32,7 +38,7 @@ async fn main(){
         .expect("error A001! :(");
     
     if ask.trim() == "1"{
-        println!("no ok!:(");
+        main_ui();
     }
     if ask.trim() == "4"{
         gusee_cil()
@@ -76,6 +82,6 @@ async fn main(){
     }
 
     if ask.trim() == "3"{
-        tui();
+        tui().await;
     }
 }
