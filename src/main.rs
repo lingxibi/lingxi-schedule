@@ -1,13 +1,13 @@
 use std::io;
 use std::fs;
-use std::path;
+//use std::path;
 
 mod games;
 mod api;
 mod check;
 mod json;
 mod tui;
-mod ui;
+//mod ui;
 
 
 
@@ -21,26 +21,25 @@ use crate::api::api;
 use crate::games::gusee_cil;
 use crate::json::print_matches;
 use crate::tui::tui;
-use crate::ui::main_ui;
+//use crate::ui::main_ui;
 
 #[tokio::main]
 async fn main(){
     let mut ask = String::new();
 
     println!("Welcome LingXi Schedule! :)");
-    println!("1.gui");
+    println!("1.tui");
     println!("2.debug/tty cil");
-    println!("3.tui");
-    println!("4.games");
+    println!("3.games");
 
     io::stdin()
         .read_line(&mut ask)
         .expect("error A001! :(");
     
-    if ask.trim() == "1"{
+    /*if ask.trim() == "1"{
         main_ui();
-    }
-    if ask.trim() == "4"{
+    }*/
+    if ask.trim() == "3"{
         gusee_cil()
     }
     if ask.trim() == "2"{
@@ -81,7 +80,7 @@ async fn main(){
         }
     }
 
-    if ask.trim() == "3"{
+    if ask.trim() == "1"{
         tui().await;
     }
 }
