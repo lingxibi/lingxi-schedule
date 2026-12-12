@@ -2,6 +2,7 @@
 name = "lingxi-schedule"
 version = "0.0.1"
 edition = "2024"
+license = "AGPL-3.0-or-later"
 
 [dependencies]
 rand = "0.10.4"
@@ -13,7 +14,5 @@ tokio = { version = "1" ,features = ["full"]}
 serde = { version="1" ,features = ["derive"]}
 serde_json = "1.0"
 crossterm = "0.29.0"
-slint = "1.19.1"
 
-[build-dependencies]
-slint-build = "1.19.1"
+

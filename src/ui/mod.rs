@@ -8,7 +8,7 @@ use ratatui_kit::{
     },
 };
 
-pub async fn tui(){
+pub async fn ui(){
     element!(HelloWorld)
         .fullscreen()
         .await

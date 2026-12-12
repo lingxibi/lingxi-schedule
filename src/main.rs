@@ -1,3 +1,18 @@
+/*lingxi-schedule - a pandascore api tui schedule viewer
+Copyright (C) 2026 lingxibi <qwqw9102@163.com>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 use std::io;
 use std::fs;
 //use std::path;
@@ -6,8 +21,8 @@ mod games;
 mod api;
 mod check;
 mod json;
-mod tui;
-//mod ui;
+#[path = "ui/mod.rs"]
+mod ui;
 
 
 
@@ -20,8 +35,7 @@ use crate::api::csgo_api;*/
 use crate::api::api;
 use crate::games::gusee_cil;
 use crate::json::print_matches;
-use crate::tui::tui;
-//use crate::ui::main_ui;
+use crate::ui::ui;
 
 #[tokio::main]
 async fn main(){
@@ -81,6 +95,6 @@ async fn main(){
     }
 
     if ask.trim() == "1"{
-        tui().await;
+        ui().await;
     }
 }
