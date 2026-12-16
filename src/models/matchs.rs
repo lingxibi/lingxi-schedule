@@ -1,91 +1,10 @@
-/*use serde::{Deserialize,Serialize};
-
-pub type MatchList = Vec<Match>;
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct Match{
-    pub id: i64,
-    pub name: String,
-    pub slug: String,
-    pub begin_at: Option<String>,
-    pub status: String,
-    pub match_type: String,
-    pub number_of_games:i32,
-
-    // linked data (High)
-    pub videogame: Videogame,
-    pub league_id: i64,
-    pub league: League,
-    pub serie: Serie,
-    pub tournament: Tournament,
-
-    //teams and score
-    pub opponents: Vec<OpponentWrapper>,
-    pub results: Vec<ResultWraapeer>,
-
-    //bp dek
-    //pub streams_list: Vec<Stream>,
-
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct Videogame {
-    pub id: i64,
-    pub name: String,
-    pub slug: String,
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct League{
-    pub id: i64,
-    pub name: String,
-    pub image_url: Option<String>
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct Serie{
-    pub id: i64,
-    pub full_name: String,
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct Tournament{
-    pub id: i64,
-    pub name: String,
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct OpponentWrapper{
-    pub opponent: TeamInfo,
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct  TeamInfo{
-    pub id: i64,
-    pub name: String,
-    pub acronym: Option<String>,
-    pub image_url: Option<String>
-}
-
-#[derive(Debug,Clone,Serialize,Deserialize)]
-pub struct ResultWraapeer{
-    pub raw_url: Option<String>,
-    pub language: String,
-    pub main: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GameCache {
-    pub last_updated: u64,
-    pub matches: Vec<Match>,
-}*/
 use serde::{Deserialize, Serialize};
 
 pub type MatchList = Vec<Match>;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameCache {
-    pub last_updated: u64,
+    pub last_updated: i64,
     pub matches: Vec<Match>,
 }
 
@@ -243,5 +162,3 @@ pub struct Live {
     pub url: Option<String>,
     pub opens_at: Option<String>,
 }
-
-

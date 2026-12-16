@@ -14,17 +14,15 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 use std::io;
-use std::fs;
 //use std::path;
 
-mod games;
-mod api;
 mod check;
+mod clients;
+mod games;
 mod json;
+mod models;
 #[path = "ui/mod.rs"]
 mod ui;
-
-
 
 use crate::check::time;
 /* if use async api
@@ -32,13 +30,14 @@ use crate::api::valorant_api;
 use crate::api::lol_api;
 use crate::api::dota2_api;
 use crate::api::csgo_api;*/
-use crate::api::api;
+use crate::clients::clients;
+use crate::clients::ui::clients_cache;
 use crate::games::gusee_cil;
-use crate::json::print_matches;
 use crate::ui::ui;
 
 #[tokio::main]
-async fn main(){
+async fn main() {
+    clients_cache().await;
     let mut ask = String::new();
 
     println!("Welcome LingXi Schedule! :)");
@@ -46,19 +45,17 @@ async fn main(){
     println!("2.debug/tty cil");
     println!("3.games");
 
-    io::stdin()
-        .read_line(&mut ask)
-        .expect("error A001! :(");
-    
+    io::stdin().read_line(&mut ask).expect("error A001! :(");
+
     /*if ask.trim() == "1"{
         main_ui();
     }*/
-    if ask.trim() == "3"{
+    if ask.trim() == "3" {
         gusee_cil()
     }
-    if ask.trim() == "2"{
+    if ask.trim() == "2" {
         // very shoddy and terrible? cuz this is a toy project!! if need better functions, please wait subsequest version!!!
-        println!("tty cil is have a lot of inhumane behaviors, only recommend for use debug and check!!! :)");
+        /*println!("tty cil is have a lot of inhumane behaviors, only recommend for use debug and check!!! :)");
         println!("tty cil,last version can add more functions!!");
         let mut ask_cil = String::new();
 
@@ -85,16 +82,25 @@ async fn main(){
                 if let Err(e) = fs::copy(src, dst) {
                     eprintln!("Error: B002 :( {} -> {}: {}", src, dst, e);
                 }
+
             }
 
             print_matches();
+
         }
         if ask_cil.trim() == "n"{
             print_matches();
+        }*/
+        println!("cachesing...");
+        if let Err(e) = clients_cache().await {
+            eprintln!("Error: {}", e)
+        }
+        if let Err(e) = clients().await {
+            eprintln!("Error: {}", e);
         }
     }
 
-    if ask.trim() == "1"{
+    if ask.trim() == "1" {
         ui().await;
     }
 }
