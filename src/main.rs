@@ -37,7 +37,6 @@ use crate::ui::ui;
 
 #[tokio::main]
 async fn main() {
-    clients_cache().await;
     let mut ask = String::new();
 
     println!("Welcome LingXi Schedule! :)");
@@ -45,7 +44,9 @@ async fn main() {
     println!("2.debug/tty cil");
     println!("3.games");
 
-    io::stdin().read_line(&mut ask).expect("error A001! :(");
+    io::stdin()
+        .read_line(&mut ask)
+        .expect("error form: lllegal character! :(");
 
     /*if ask.trim() == "1"{
         main_ui();
@@ -91,7 +92,6 @@ async fn main() {
         if ask_cil.trim() == "n"{
             print_matches();
         }*/
-        println!("cachesing...");
         if let Err(e) = clients_cache().await {
             eprintln!("Error: {}", e)
         }

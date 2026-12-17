@@ -1,51 +1,23 @@
-use crate::models::Apperror;
-use crate::models::matchs::MatchList;
-use reqwest::Client;
+use crate::models::{Apperror, GameCache};
 use std::io;
+use tokio::fs;
 pub mod ui;
 
 pub async fn clients() -> Result<(), Apperror> {
-    let client = Client::new();
-    let token = "xwB7u99V3i0T0vwPQSbinAP5dYa3Oo6vLxyLQDcDP1OmOtjiLP8";
     let mut game = String::new();
 
     println!("what games?");
     io::stdin().read_line(&mut game).expect("error!!!");
+    let game = game.trim();
 
-    let url = format!(
-        "https://api.pandascore.co/{}/matches/?token={}",
-        game, token
-    );
-
-    let res = client
-        .get(url)
-        .send()
+    let path = format!("src/json/{}.json", game.clone());
+    let fs = fs::read_to_string(path)
         .await
-        .map_err(|source| Apperror::ClientFalied {
-            game: game.to_string(),
-            source,
-        })?;
+        .map_err(|e| Apperror::write(&game, e))?;
 
-    let status = res.status();
-    if !status.is_success() {
-        return Err(Apperror::ApiStatusError {
-            game: game.to_string(),
-            status,
-        });
-    }
+    let matche: GameCache = serde_json::from_str(&fs).map_err(|e| Apperror::json(&game, e))?;
 
-    let body = res.text().await.map_err(|source| Apperror::ClientFalied {
-        game: game.to_string(),
-        source,
-    })?;
-
-    let matches: MatchList = serde_json::from_str(&body).map_err(|source| Apperror::JsonError {
-        game: game.to_string(),
-        source,
-    })?;
-
-    println!("{} matches in {}:", matches.len(), game);
-    for m in &matches {
+    for m in &matche.matches {
         println!("*************************");
         println!("id: {}", m.id);
         println!("name: {}", m.name);

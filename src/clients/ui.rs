@@ -10,15 +10,16 @@ pub async fn clients_cache() -> Result<(), Apperror> {
     let token = "xwB7u99V3i0T0vwPQSbinAP5dYa3Oo6vLxyLQDcDP1OmOtjiLP8";
     let games = ["lol", "dota2", "csgo", "valorant"];
     let mut game_nember = 0;
-    while game_nember >= 3 {
+    while game_nember <= 3 {
         let game = games[game_nember];
-        let url = format!("https://api.pandascore.co/{}/matches/?token{}", game, token);
+        let url = format!("https://api.pandascore.co/{}/matches?token={}", game, token);
         let get = client
             .get(&url)
             .send()
             .await
             .map_err(|e| Apperror::client(&game, e))?;
         let status = get.status();
+        println!("cacheing...");
         if !status.is_success() {
             return Err(Apperror::status(&game, status));
         }
@@ -31,7 +32,8 @@ pub async fn clients_cache() -> Result<(), Apperror> {
             matches,
         };
         let json = serde_json::to_string(&caches).map_err(|e| Apperror::json(&game, e))?;
-        tokio::fs::write(format!("../json/{}.json", game), &json)
+        println!("write");
+        tokio::fs::write(format!("src/json/{}.json", game), &json)
             .await
             .map_err(|e| Apperror::write(&game, e))?;
         game_nember += 1
