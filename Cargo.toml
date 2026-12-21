@@ -2,7 +2,7 @@
 name = "lingxi-schedule-gui"
 version = "0.0.1"
 edition = "2024"
-license = "AGPL-3.0-or-later"
+license = "MIT"
 
 [dependencies]
 rand = "0.10.4"
