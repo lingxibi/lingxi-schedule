@@ -1,6 +1,6 @@
-# LingXi-schedule-gui
+# LingXi-schedule
 
-a gui esports schedule viewer, use pandascore api, have lol,dota2,csgo and valorant schedule
+a gui and [tui](https://lingxi-schedule-tui) esports schedule viewer, use pandascore api, have lol,dota2,csgo and valorant schedule
 use egui
 
 
