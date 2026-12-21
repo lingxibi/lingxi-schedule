@@ -22,8 +22,7 @@ mod games;
 mod json;
 mod models;
 #[path = "ui/mod.rs"]
-mod ui;
-
+//mod ui;
 use crate::check::time;
 /* if use async api
 use crate::api::valorant_api;
@@ -33,14 +32,14 @@ use crate::api::csgo_api;*/
 use crate::clients::clients;
 use crate::clients::ui::clients_cache;
 use crate::games::gusee_cil;
-use crate::ui::ui;
+//use crate::ui::ui;
 
 #[tokio::main]
 async fn main() {
     let mut ask = String::new();
 
     println!("Welcome LingXi Schedule! :)");
-    println!("1.tui");
+    println!("1.gui");
     println!("2.debug/tty cil");
     println!("3.games");
 
@@ -101,6 +100,7 @@ async fn main() {
     }
 
     if ask.trim() == "1" {
-        ui().await;
+        println("hi");
+        //ui().await;
     }
 }

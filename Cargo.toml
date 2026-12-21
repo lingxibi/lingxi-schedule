@@ -1,13 +1,13 @@
 [package]
-name = "lingxi-schedule"
+name = "lingxi-schedule-gui"
 version = "0.0.1"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 
 [dependencies]
 rand = "0.10.4"
-ratatui-kit = { version = "0.12.0", features = ["full"]}
 sysinfo = "0.40.5"
+egui = "0.38.1"
 time = { version = "0.3.55", features = ["formatting", "parsing", "macros", "local-offset"] }
 reqwest = { version = "0.13.5" ,features = ["json"]}
 tokio = { version = "1" ,features = ["full"]}
@@ -15,5 +15,3 @@ serde = { version="1" ,features = ["derive"]}
 serde_json = "1.0"
 crossterm = "0.29.0"
 thiserror = "2.0"
-
-
