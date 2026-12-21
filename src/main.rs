@@ -1,3 +1,5 @@
+//SPDX-License-Identifier: MIT
+//Copyright (c) 2026 <lingxibi>
 use std::io;
 //use std::path;
 
