@@ -8,8 +8,8 @@ mod clients;
 mod games;
 mod json;
 mod models;
-#[path = "ui/mod.rs"]
-//mod ui;
+#[path = "../ui/mod.rs"]
+mod ui;
 use crate::check::time;
 /* if use async api
 use crate::api::valorant_api;
@@ -19,7 +19,7 @@ use crate::api::csgo_api;*/
 use crate::clients::clients;
 use crate::clients::ui::clients_cache;
 use crate::games::gusee_cil;
-//use crate::ui::ui;
+use crate::ui::ui;
 
 #[tokio::main]
 async fn main() {
@@ -87,7 +87,6 @@ async fn main() {
     }
 
     if ask.trim() == "1" {
-        println("hi");
-        //ui().await;
+        ui();
     }
 }
