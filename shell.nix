@@ -1,8 +1,8 @@
 { pkgs ? import <nixpkgs> { } }:
 
 let
-  
-  
+
+
   slintRuntimeLibs = with pkgs; [
     wayland
     libxkbcommon
@@ -15,11 +15,9 @@ let
   devTools = with pkgs; [
     pkg-config
     openssl
-    slint-lsp        
-    xsql
+    slint-lsp
     gcc
-    golang
-    # todo！             
+    go
   ];
 
 in
@@ -28,8 +26,7 @@ pkgs.mkShell {
     rustc
     cargo
     gcc
-    golang
-    # todo！
+    go
   ] ++ slintRuntimeLibs ++ devTools;
 
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath slintRuntimeLibs;
