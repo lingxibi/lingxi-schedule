@@ -1,7 +1,103 @@
+import { Button, TabWidget } from "std-widgets.slint";
 export component MainWindow inherits Window {
     title: "lingxi-schedule";
     icon: @image-url("../assets/icon.jpg");
-    Text {
-        text: "hi,world";
+    width: 1080px;
+    height: 720px;
+    default-font-size: 19px;
+    default-font-weight: 700; //a good weight :)
+    background: @linear-gradient(90deg,#ddfc 100%,#ddf 50%,#ddd 0%,#ddf 50%,#ddfc 100%);
+
+    private property <int> bar1: 0;
+
+    GridLayout {
+        Row {
+            HorizontalLayout {
+                alignment: center;
+
+                Button {
+                    width: 100px;
+                    height: 50px;
+                    text: "mathes";
+                    clicked => {
+                        bar1 = 0
+                    }
+                }
+                Button {
+                    width: 100px;
+                    height: 50px;
+                    text: "games";
+                    clicked => {
+                        bar1 = 1
+                    }
+                }
+                Button {
+                    width: 100px;
+                    height: 50px;
+                    text: "bp";
+                }
+                Button {
+                    width: 100px;
+                    height: 50px;
+                    text: "settings";
+                }
+            }
+        }
+        if bar1 == 0: Row{
+            TabWidget {
+                Tab {
+                    title: "Dota2";
+                    Text {
+                        text: "Dota2";
+                    }
+                }
+                Tab {
+                    title: "lol";
+                    Text {
+                        text: "lol";
+                    }
+                }
+                Tab {
+                    title: "csgo";
+                    Text {
+                        text: "csgo";
+                    }
+                }
+                Tab {
+                    title: "val";
+                    Text {
+                        text: "val";
+                    }
+            }
+
+            }
+        }
     }
+
+
+
+    if bar1 == 1: GridLayout {
+        Row {
+            Button {
+                width: 100px;
+                height: 100px;
+            }
+            Button {
+                width: 100px;
+                height: 100px;
+            }
+        }
+        Row {
+            Button {
+                width: 100px;
+                height: 100px;
+            }
+            Button {
+                width: 100px;
+                height: 100px;
+            }
+        } 
+    }
+
 }
+
