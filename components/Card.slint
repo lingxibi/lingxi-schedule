@@ -1,0 +1,27 @@
+export component Card inherits Rectangle {
+    width: 300px;
+    height: 200px;
+    background: touch.has-hover ? #ffffffff : #ffffffcc;
+    touch := TouchArea {
+        mouse-cursor: pointer;
+    } 
+    animate background {
+         duration: 200ms;
+         easing: ease-in-out;
+    }
+    border-radius: 16px;
+
+    border-width: 1px;
+    border-color: #ffffff66;
+
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-y: 20px;
+    drop-shadow-color: #00000020;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+
+        @children
+    }
+}

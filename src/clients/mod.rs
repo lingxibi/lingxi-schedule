@@ -10,7 +10,7 @@ pub async fn clients() -> Result<(), Apperror> {
     io::stdin().read_line(&mut game).expect("error!!!");
     let game = game.trim();
 
-    let path = format!("src/json/{}.json", game.clone());
+    let path = format!("src/json/{}.json", game);
     let fs = fs::read_to_string(path)
         .await
         .map_err(|e| Apperror::write(&game, e))?;

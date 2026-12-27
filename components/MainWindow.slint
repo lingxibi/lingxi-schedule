@@ -1,4 +1,5 @@
 import { Button, TabWidget } from "std-widgets.slint";
+import { Card } from "Card.slint";
 export component MainWindow inherits Window {
     title: "lingxi-schedule";
     icon: @image-url("../assets/icon.jpg");
@@ -47,8 +48,25 @@ export component MainWindow inherits Window {
             TabWidget {
                 Tab {
                     title: "Dota2";
-                    Text {
-                        text: "Dota2";
+                    Card {
+                        Text {
+                            text: "XG VS GEN";
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                            color: black;
+                        }
+                        Text {
+                            text: "now.";
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                            color: black;
+                        }
+                        Text {
+                            text: "3:2";
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                            color: black;
+                        }
                     }
                 }
                 Tab {
@@ -76,27 +94,31 @@ export component MainWindow inherits Window {
 
 
 
-    if bar1 == 1: GridLayout {
-        Row {
+    if bar1 == 1: Rectangle {
             Button {
                 width: 100px;
+                x: 646px;
+                y: 192px;
                 height: 100px;
-            }
-            Button {
-                width: 100px;
-                height: 100px;
-            }
+            } 
+        Button {
+            width: 100px;
+            x: 547px;
+            y: 192px;
+            height: 100px;
         }
-        Row {
-            Button {
-                width: 100px;
-                height: 100px;
-            }
-            Button {
-                width: 100px;
-                height: 100px;
-            }
-        } 
+        Button {
+            width: 100px;
+            x: 448px;
+            y: 192px;
+            height: 100px;
+        }
+        Button {
+            width: 100px;
+            x: 346px;
+            y: 192px;
+            height: 100px;
+        }
     }
 
 }
