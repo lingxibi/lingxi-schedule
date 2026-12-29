@@ -1,5 +1,24 @@
 import { Button, TabWidget } from "std-widgets.slint";
 import { Card } from "Card.slint";
+
+struct Matchs {
+    id: int,
+    titles: string,
+    league: string,
+    serie: string,
+    tournament: string,
+    bo_text: string,
+    time_text: string,
+    teama_name: string,
+    teama_logo: string,
+    teama_score: int,
+    teamb_name: string,
+    teamb_logo: string,
+    teamb_score: int,
+    stream_url: string,
+    status: string
+}
+
 export component MainWindow inherits Window {
     title: "lingxi-schedule";
     icon: @image-url("../assets/icon.jpg");
@@ -9,6 +28,7 @@ export component MainWindow inherits Window {
     default-font-weight: 700; //a good weight :)
     background: @linear-gradient(90deg,#ddfc 100%,#ddf 50%,#ddd 0%,#ddf 50%,#ddfc 100%);
 
+    in-out property <[Matchs]> matchs;
     private property <int> bar1: 0;
 
     GridLayout {
@@ -48,24 +68,29 @@ export component MainWindow inherits Window {
             TabWidget {
                 Tab {
                     title: "Dota2";
-                    Card {
-                        Text {
-                            text: "XG VS GEN";
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                            color: black;
-                        }
-                        Text {
-                            text: "now.";
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                            color: black;
-                        }
-                        Text {
-                            text: "3:2";
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                            color: black;
+                    VerticalLayout {
+
+                        spacing: 8px;
+
+                        for m in root.matchs: Card {
+                            Text {
+                                text: "XG VS TR";
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                                color: black;
+                            }
+                            Text {
+                                text: "now.";
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                                color: black;
+                            }
+                            Text {
+                                text: "3:2";
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                                color: black;
+                            }
                         }
                     }
                 }

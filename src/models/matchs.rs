@@ -4,8 +4,21 @@ pub type MatchList = Vec<Match>;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameCache {
-    pub last_updated: i64,
     pub matches: Vec<Match>,
+}
+#[derive(Debug, Clone)]
+pub struct  MatchUI {
+    pub title: String,
+    pub time_text: String,
+    pub score_text: String,
+    pub bo_text: String,
+    pub status: String,
+    pub league: String,
+    pub team_a: String,
+    pub team_a_logo: String,
+    pub team_b: String,
+    pub team_b_logo: String,
+    pub stream_url: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

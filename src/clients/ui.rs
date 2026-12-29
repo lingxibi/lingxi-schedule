@@ -26,9 +26,7 @@ pub async fn clients_cache() -> Result<(), Apperror> {
         let body = get.text().await.map_err(|e| Apperror::client(&game, e))?;
         let matches: MatchList =
             serde_json::from_str(&body).map_err(|e| Apperror::json(&game, e))?;
-        let now = OffsetDateTime::now_utc().unix_timestamp();
         let caches = GameCache {
-            last_updated: now,
             matches,
         };
         let json = serde_json::to_string(&caches).map_err(|e| Apperror::json(&game, e))?;

@@ -1,4 +1,4 @@
-use crate::models::{Apperror, GameCache};
+use crate::models::{Apperror, GameCache, matchs::MatchUI};
 use std::io;
 use tokio::fs;
 pub mod ui;
@@ -27,4 +27,14 @@ pub async fn clients() -> Result<(), Apperror> {
         //println!("match time: {}", m.scheduled_at);
     }
     Ok(())
+}
+
+impl RawMatch {
+    pub fn formats(&self) -> MatchUI {
+        let s0 =self.results.get(0).map(|r| r.score).unwrap_or(0);
+        let s1 =self.results.get(1).map(|r| r.score).unwrap_or(0);
+
+        let s0 =self.opponents.get(0).map(|x| &x.opponent);
+        let s0 =self.opponents.get(1).map(|x| &x.opponent);
+    }
 }
