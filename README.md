@@ -7,7 +7,7 @@ use egui
 Data and Images form [PandaScore](https://pandascore.co/)
 
 # build
-’’’
+'''
 cargo build
 cargo run
-’’’
+'''
